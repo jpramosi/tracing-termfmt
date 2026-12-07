@@ -1,0 +1,47 @@
+[package]
+name = "tracing-termfmt"
+description = "A tracing formatter specifically tailored for concise non-verbose terminal output."
+authors = ["Jimmy Pramosi <jimmy.pramosi@protonmail.com>"]
+keywords = [
+    "console",
+    "formatter",
+    "log",
+    "logger",
+    "logging",
+    "terminal",
+    "trace",
+    "tracing",
+]
+exclude = ["examples/"]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+version = "0.1.0"
+
+[package.metadata.docs.rs]
+rustdoc-args = ["--cfg", "docsrs", "--generate-link-to-definition"]
+targets = ["x86_64-unknown-linux-gnu"]
+
+[features]
+schematic = ["dep:schematic"]
+serde = ["dep:serde"]
+
+[dependencies]
+anstream = { version = "1" }
+jiff = { version = "1", features = ["serde"] }
+rand = { version = "0.10" }
+schematic = { version = "0.21", optional = true, features = ["type_jiff"] }
+serde = { version = "1", optional = true, features = ["derive"] }
+tracing = { version = "0.1" }
+tracing-appender = { version = "0.2" }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+dotenvy = { version = "0.15.7" }
+insta = { version = "1.49.0" }
+opentelemetry = { version = "0.33.1" }
+opentelemetry-appender-tracing = { version = "0.33.1", features = ["log"] }
+opentelemetry-otlp = { version = "0.33.1" }
+opentelemetry_sdk = { version = "0.33.1" }
+thiserror = { version = "2" }
+tracing-logfmt = { version = "0.3.7" }
+tracing-opentelemetry = { version = "0.34.0" }

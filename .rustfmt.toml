@@ -1,0 +1,6 @@
+unstable_features = true
+indent_style = "Block"
+imports_layout = "Vertical"
+reorder_imports = true
+imports_granularity = "item"
+edition = "2024"

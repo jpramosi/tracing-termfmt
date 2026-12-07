@@ -1,0 +1,6 @@
+---
+source: src/lib.rs
+expression: mock_writer.get_content()
+---
+00:00:00.000  INFO [tracing_termfmt::tests] - arg1="a" arg2="b"
+00:00:00.000  INFO [tracing_termfmt::tests|func1] - message

@@ -1,0 +1,22 @@
+---
+source: src/lib.rs
+expression: mock_writer.get_content()
+---
+00:00:00.000  INFO [tracing_termfmt::tests] - 
+
+TimeZone(UTC)
+CUSTOM=00:00:00  INFO [tracing_termfmt::tests|func1] - message
+Thu, 1 Jan 1970 00:00:00 +0000  INFO [tracing_termfmt::tests|func1] - message
+1970-01-01T00:00:00+00:00  INFO [tracing_termfmt::tests|func1] - message
+1970-01-01T00:00:00Z  INFO [tracing_termfmt::tests|func1] - message
+1970-01-01T00:00:00+00:00[UTC]  INFO [tracing_termfmt::tests|func1] - message
+00:00:00.000  INFO [tracing_termfmt::tests|func1] - message
+00:00:00.000  INFO [tracing_termfmt::tests] - 
+
+TimeZone(TZif("Europe/Berlin"))
+CUSTOM=01:00:00  INFO [tracing_termfmt::tests|func1] - message
+Thu, 1 Jan 1970 01:00:00 +0100  INFO [tracing_termfmt::tests|func1] - message
+1970-01-01T01:00:00+01:00  INFO [tracing_termfmt::tests|func1] - message
+1970-01-01T00:00:00Z  INFO [tracing_termfmt::tests|func1] - message
+1970-01-01T01:00:00+01:00[Europe/Berlin]  INFO [tracing_termfmt::tests|func1] - message
+01:00:00.000  INFO [tracing_termfmt::tests|func1] - message

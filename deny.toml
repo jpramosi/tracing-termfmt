@@ -1,0 +1,20 @@
+[advisories]
+ignore = []
+
+[bans]
+multiple-versions = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+required-git-spec = "rev"
+
+[licenses]
+allow = [
+    "Apache-2.0",  # https://tldrlegal.com/license/apache-license-2.0-(apache-2.0)
+    "ISC",         # https://tldrlegal.com/license/isc-license
+    "MIT",         # https://tldrlegal.com/license/mit-license
+    "MPL-2.0",     # https://www.tldrlegal.com/license/mozilla-public-license-2-0-mpl-2
+    "Unicode-3.0", # https://opensource.org/license/Unicode-3.0
+]
+exceptions = []
