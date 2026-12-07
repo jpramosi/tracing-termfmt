@@ -2,18 +2,10 @@
 name = "tracing-termfmt"
 description = "A tracing formatter specifically tailored for concise non-verbose terminal output."
 authors = ["Jimmy Pramosi <jimmy.pramosi@protonmail.com>"]
+readme = "README.md"
 documentation = "https://docs.rs/tracing-termfmt"
 repository = "https://github.com/jpramosi/tracing-termfmt"
-keywords = [
-    "console",
-    "formatter",
-    "log",
-    "logger",
-    "logging",
-    "terminal",
-    "trace",
-    "tracing",
-]
+keywords = ["formatter", "log", "logging", "terminal", "tracing"]
 exclude = ["examples/"]
 edition = "2024"
 license = "MIT OR Apache-2.0"
