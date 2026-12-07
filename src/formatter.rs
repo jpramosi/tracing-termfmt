@@ -118,28 +118,25 @@ where
             }
         }
 
-        if !self.config.pins.is_empty() {
-            if let Some(span) = span.as_ref() {
-                if let Some(pin) = span.extensions().get::<PinData>() {
-                    write!(writer, " {}", pin.0)?;
-                }
-            }
+        if !self.config.pins.is_empty()
+            && let Some(span) = span.as_ref()
+            && let Some(pin) = span.extensions().get::<PinData>()
+        {
+            write!(writer, " {}", pin.0)?;
         }
 
-        if self.config.with_id {
-            if let Some(data) = span
+        if self.config.with_id
+            && let Some(data) = span
                 .as_ref()
                 .and_then(|s| s.extensions().get::<Arc<TraceData>>().cloned())
-            {
-                if self.config.with_id {
-                    write!(writer, " [")?;
-                    if let Some(parent) = new_span_data.as_ref().and_then(|d| d.parent.clone()) {
-                        write!(writer, "{:X}>", parent.trace_id)?;
-                    }
-                    write!(writer, "{:X}", data.trace_id)?;
-                    write!(writer, "]")?;
-                }
+            && self.config.with_id
+        {
+            write!(writer, " [")?;
+            if let Some(parent) = new_span_data.as_ref().and_then(|d| d.parent.clone()) {
+                write!(writer, "{:X}>", parent.trace_id)?;
             }
+            write!(writer, "{:X}", data.trace_id)?;
+            write!(writer, "]")?;
         }
 
         match self.config.target {
