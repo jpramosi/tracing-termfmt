@@ -2,6 +2,8 @@
 name = "tracing-termfmt"
 description = "A tracing formatter specifically tailored for concise non-verbose terminal output."
 authors = ["Jimmy Pramosi <jimmy.pramosi@protonmail.com>"]
+documentation = "https://docs.rs/tracing-termfmt"
+repository = "https://github.com/jpramosi/tracing-termfmt"
 keywords = [
     "console",
     "formatter",
