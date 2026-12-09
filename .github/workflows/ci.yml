@@ -38,7 +38,6 @@ jobs:
         os:
           - ubuntu-latest
           - windows-2022
-          - macos-14]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
@@ -50,6 +49,10 @@ jobs:
         run: cargo test
       - name: cargo test build features
         run: cargo build --tests --features schematic,serde
+      - name: cargo test feature serde
+        run: cargo test --features serde
+      - name: cargo test feature schematic
+        run: cargo test --features schematic
       - name: cargo test features
         run: cargo test --features schematic,serde
       - name: cargo test examples

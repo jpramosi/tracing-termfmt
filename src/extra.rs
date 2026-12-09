@@ -68,8 +68,10 @@ impl EnvFilterExtra for EnvFilterBuilder {
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "lowercase"))]
 #[cfg_attr(feature = "schematic", derive(schematic::Config))]
+#[cfg_attr(not(feature = "schematic"), derive(Default))]
 pub enum Rotation {
     #[cfg_attr(feature = "schematic", setting(default))]
+    #[cfg_attr(not(feature = "schematic"), default)]
     Daily,
     Hourly,
     Minutely,

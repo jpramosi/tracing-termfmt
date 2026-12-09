@@ -2,7 +2,6 @@
 name = "tracing-termfmt"
 description = "A tracing formatter specifically tailored for concise non-verbose terminal output."
 authors = ["Jimmy Pramosi <jimmy.pramosi@protonmail.com>"]
-readme = "README.md"
 documentation = "https://docs.rs/tracing-termfmt"
 repository = "https://github.com/jpramosi/tracing-termfmt"
 keywords = ["formatter", "log", "logging", "terminal", "tracing"]
@@ -16,7 +15,7 @@ rustdoc-args = ["--cfg", "docsrs", "--generate-link-to-definition"]
 targets = ["x86_64-unknown-linux-gnu"]
 
 [features]
-schematic = ["dep:schematic"]
+schematic = ["dep:schematic", "serde"]
 serde = ["dep:serde"]
 
 [dependencies]
