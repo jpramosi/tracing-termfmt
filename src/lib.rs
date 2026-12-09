@@ -33,6 +33,7 @@ mod tests {
     use tracing::Level;
     use tracing::dispatcher;
     use tracing::span;
+    use tracing_log::LogTracer;
     use tracing_subscriber::Layer;
     use tracing_subscriber::fmt::MakeWriter;
     use tracing_subscriber::layer::SubscriberExt;
@@ -138,6 +139,29 @@ mod tests {
         dispatcher::with_default(&dispatcher, || {
             let _func1 = span!(Level::INFO, "func1", arg1 = "a", arg2 = "b").entered();
             tracing::info!("message");
+        });
+
+        assert_snapshot!(mock_writer.get_content());
+    }
+
+    #[test]
+    fn log_crate_integration() {
+        LogTracer::init().unwrap();
+        let mock_writer = MockMakeWriter::new();
+        let subscriber = register(mock_writer.clone(), |b| b.target(Target::Default));
+
+        mod nested {
+            use super::*;
+
+            pub fn func() {
+                log::warn!("message");
+                let _func1 = span!(Level::INFO, "func1", arg1 = "a", arg2 = "b").entered();
+                log::warn!("message");
+            }
+        }
+
+        dispatcher::with_default(&subscriber, || {
+            nested::func();
         });
 
         assert_snapshot!(mock_writer.get_content());

@@ -6,6 +6,7 @@ use jiff::fmt::rfc2822;
 use tracing::Event;
 use tracing::Level;
 use tracing::Subscriber;
+use tracing_log::NormalizeEvent;
 use tracing_subscriber::EnvFilter;
 use tracing_subscriber::Layer;
 use tracing_subscriber::Registry;
@@ -88,7 +89,12 @@ where
             TimestampFormat::Short => zdt.strftime("%H:%M:%S%.3f").to_string(),
         };
 
-        let metadata = event.metadata();
+        let meta;
+        let mut metadata = event.metadata();
+        if let Some(v) = event.normalized_metadata() {
+            meta = v;
+            metadata = &meta;
+        };
         let level = metadata.level();
         let span = event
             .parent()

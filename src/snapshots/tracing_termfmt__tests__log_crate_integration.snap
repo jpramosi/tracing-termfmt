@@ -1,0 +1,6 @@
+---
+source: src/lib.rs
+expression: mock_writer.get_content()
+---
+00:00:00.000  [33mWARN[39m [tracing_termfmt::tests::nested] - [33m<src/lib.rs:157> message[39m
+00:00:00.000  [33mWARN[39m [tracing_termfmt::tests::nested|func1] - [33m<src/lib.rs:159> message[39m
