@@ -119,7 +119,7 @@ mod tests {
     }
 
     #[test]
-    fn event_new_span() {
+    fn builder_event_new_span() {
         let mock_writer = MockMakeWriter::new();
         let dispatcher = register(mock_writer.clone(), |b| b.event_new_span());
 
@@ -132,7 +132,7 @@ mod tests {
     }
 
     #[test]
-    fn event_span_timing() {
+    fn builder_event_span_timing() {
         let mock_writer = MockMakeWriter::new();
         let dispatcher = register(mock_writer.clone(), |b| b.event_span_timing());
 
@@ -145,30 +145,7 @@ mod tests {
     }
 
     #[test]
-    fn log_crate_integration() {
-        LogTracer::init().unwrap();
-        let mock_writer = MockMakeWriter::new();
-        let subscriber = register(mock_writer.clone(), |b| b.target(Target::Default));
-
-        mod nested {
-            use super::*;
-
-            pub fn func() {
-                log::warn!("message");
-                let _func1 = span!(Level::INFO, "func1", arg1 = "a", arg2 = "b").entered();
-                log::warn!("message");
-            }
-        }
-
-        dispatcher::with_default(&subscriber, || {
-            nested::func();
-        });
-
-        assert_snapshot!(mock_writer.get_content());
-    }
-
-    #[test]
-    fn pin() {
+    fn builder_pin() {
         let mock_writer = MockMakeWriter::new();
         let msg = register(mock_writer.clone(), |b| b);
 
@@ -215,7 +192,7 @@ mod tests {
     }
 
     #[test]
-    fn target() {
+    fn builder_target() {
         let mock_writer = MockMakeWriter::new();
         let default = register(mock_writer.clone(), |b| b.target(Target::Default));
         let disabled = register(mock_writer.clone(), |b| b.target(Target::Disabled));
@@ -246,7 +223,7 @@ mod tests {
     }
 
     #[test]
-    fn with_id() {
+    fn builder_with_id() {
         let mock_writer = MockMakeWriter::new();
         let dispatcher = register(mock_writer.clone(), |b| b.with_id());
 
@@ -272,7 +249,7 @@ mod tests {
     }
 
     #[test]
-    fn with_timestamp() {
+    fn builder_with_timestamp() {
         let mock_writer = MockMakeWriter::new();
         let msg = register(mock_writer.clone(), |b| b);
 
@@ -335,6 +312,57 @@ mod tests {
                 func();
             });
         }
+
+        assert_snapshot!(mock_writer.get_content());
+    }
+
+    #[test]
+    fn log_crate_integration() {
+        LogTracer::init().unwrap();
+        let mock_writer = MockMakeWriter::new();
+        let subscriber = register(mock_writer.clone(), |b| b.target(Target::Default));
+
+        mod nested {
+            use super::*;
+
+            pub fn func() {
+                log::info!("message");
+                let _func1 = span!(Level::INFO, "func1", arg1 = "a", arg2 = "b").entered();
+                log::info!("message");
+            }
+        }
+
+        dispatcher::with_default(&subscriber, || {
+            nested::func();
+        });
+
+        assert_snapshot!(mock_writer.get_content());
+    }
+
+    #[test]
+    #[cfg(not(target_os = "windows"))]
+    fn report_location_unix() {
+        let mock_writer = MockMakeWriter::new();
+        let dispatcher = register(mock_writer.clone(), |b| b);
+
+        dispatcher::with_default(&dispatcher, || {
+            let _func1 = span!(Level::INFO, "func1", arg1 = "a", arg2 = "b").entered();
+            tracing::warn!("message");
+        });
+
+        assert_snapshot!(mock_writer.get_content());
+    }
+
+    #[test]
+    #[cfg(target_os = "windows")]
+    fn report_location_windows() {
+        let mock_writer = MockMakeWriter::new();
+        let dispatcher = register(mock_writer.clone(), |b| b.event_new_span());
+
+        dispatcher::with_default(&dispatcher, || {
+            let _func1 = span!(Level::INFO, "func1", arg1 = "a", arg2 = "b").entered();
+            tracing::info!("message");
+        });
 
         assert_snapshot!(mock_writer.get_content());
     }
