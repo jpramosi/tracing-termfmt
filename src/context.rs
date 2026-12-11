@@ -5,8 +5,6 @@ use std::sync::OnceLock;
 use jiff::tz::TimeZone;
 use tracing::Dispatch;
 use tracing::Event;
-use tracing::Metadata;
-use tracing::field::ValueSet;
 use tracing::level_filters::LevelFilter;
 use tracing_subscriber::EnvFilter;
 
@@ -167,9 +165,9 @@ pub enum Target {
 }
 
 pub trait Dispatched: Send + Sync + 'static + fmt::Debug {
-    /// Constructs a new `Event` with the specified metadata and set of values.
-    fn dispatch(&self, metadata: &'static Metadata<'static>, fields: &ValueSet<'_>) {
-        Event::dispatch(metadata, fields);
+    /// Dispatches an event.
+    fn dispatch(&self, event: Event<'_>) {
+        tracing::dispatcher::get_default(|dispatch| dispatch.event(&event));
     }
 }
 
@@ -196,9 +194,9 @@ impl EventDispatcher {
 }
 
 impl Dispatched for EventDispatcher {
-    fn dispatch(&self, metadata: &'static Metadata<'static>, fields: &ValueSet<'_>) {
+    fn dispatch(&self, event: Event<'_>) {
         if let Some(dispatch) = self.0.get() {
-            dispatch.event(&Event::new(metadata, fields));
+            dispatch.event(&event);
         } else {
             panic!("EventDispatcher is not initialized, use \".with()\"");
         }

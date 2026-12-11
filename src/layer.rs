@@ -161,10 +161,13 @@ where
         self.handle_trace_data(&span, &mut extensions);
 
         if self.config.event_span_new && ctx.enabled(span.metadata()) {
-            drop(extensions);
-            self.config
-                .with_dispatcher
-                .dispatch(span.metadata(), attrs.values());
+            let meta = span.metadata();
+            let event = Event::new_child_of(id, meta, attrs.values());
+            {
+                drop(extensions);
+                drop(span);
+                self.config.with_dispatcher.dispatch(event);
+            }
         }
     }
 
@@ -202,6 +205,11 @@ where
         )];
 
         let values = fields.value_set(&field_values);
-        Event::dispatch(meta, &values);
+        let meta = span.metadata();
+        let event = Event::new_child_of(id, meta, &values);
+        {
+            drop(span);
+            self.config.with_dispatcher.dispatch(event);
+        }
     }
 }
