@@ -357,11 +357,11 @@ mod tests {
     #[cfg(target_os = "windows")]
     fn report_location_windows() {
         let mock_writer = MockMakeWriter::new();
-        let dispatcher = register(mock_writer.clone(), |b| b.event_new_span());
+        let dispatcher = register(mock_writer.clone(), |b| b);
 
         dispatcher::with_default(&dispatcher, || {
             let _func1 = span!(Level::INFO, "func1", arg1 = "a", arg2 = "b").entered();
-            tracing::info!("message");
+            tracing::warn!("message");
         });
 
         assert_snapshot!(mock_writer.get_content());
